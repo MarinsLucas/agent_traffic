@@ -1,0 +1,12 @@
+[gd_scene load_steps=3 format=3 uid="uid://d0feoqofwkfgh"]
+
+[ext_resource type="Script" uid="uid://bl4n6f482sesy" path="res://traffic_simulator.gd" id="1_ig7tw"]
+[ext_resource type="Script" uid="uid://606h851b6qla" path="res://camera_2d.gd" id="2_0xm2m"]
+
+[node name="Node2D" type="Node2D"]
+
+[node name="TrafficSimulator" type="TrafficSimulator" parent="."]
+script = ExtResource("1_ig7tw")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+script = ExtResource("2_0xm2m")

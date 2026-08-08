@@ -1,0 +1,24 @@
+#!/usr/bin/env python
+import os
+
+opts = Variables([], ARGUMENTS)
+opts.Add("target", "Compilation target", "template_debug")
+
+env = DefaultEnvironment()
+opts.Update(env)
+
+# 1. Compila os bindings do Godot primeiro (só é demorado na primeira vez)
+env.SConscript("godot-cpp/SConstruct")
+
+# 2. Configura os caminhos de include e libs
+env.Append(CPPPATH=["godot-cpp/gdextension", "godot-cpp/include", "godot-cpp/gen/include"])
+env.Append(LIBPATH=["godot-cpp/bin"])
+env.Append(LIBS=["godot-cpp.linux." + env["target"] + ".x86_64"])
+
+# 3. Compila todos os nossos arquivos .cpp da pasta src
+sources = Glob("*.cpp")
+library = env.SharedLibrary(
+    target="../project/bin/libtraffic_simulator.linux." + env["target"] + ".x86_64.so",
+    source=sources
+)
+Default(library)
